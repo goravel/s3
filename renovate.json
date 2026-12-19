@@ -18,15 +18,5 @@
   "postUpdateOptions": [
     "gomodTidy"
   ],
-  "packageRules": [
-    {
-      "description": "Automerge non-major updates",
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": false
-    }
-  ],
   "ignoreDeps": []
 }
