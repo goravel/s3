@@ -24,4 +24,6 @@ jobs:
       - name: Install dependencies
         run: go mod tidy
       - name: Run tests
+        env:
+          GOTOOLCHAIN: local
         run: go test -timeout 1h ./...
