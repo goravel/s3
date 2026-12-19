@@ -12,18 +12,13 @@ env:
   AWS_URL: ${{ secrets.AWS_URL }}
 jobs:
   ubuntu:
-    strategy:
-      matrix:
-        go: ["1.26", "1.27"]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: ${{ matrix.go }}
+          go-version: 'stable'
       - name: Install dependencies
         run: go mod tidy
       - name: Run tests
-        env:
-          GOTOOLCHAIN: local
         run: go test -timeout 1h ./...
